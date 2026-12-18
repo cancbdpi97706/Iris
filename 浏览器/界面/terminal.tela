@@ -1,0 +1,126 @@
+// 浏览器/界面/terminal.tela — interface do browser de terminal da Iris.
+//
+// Esta é a fonte única do ecrã ANSI: o compilador Tela (浏览器/源码/tela.c)
+// valida e transforma cada declaração numa árvore Node; 浏览器/源码/ui.c só
+// desenha. Coordenadas são colunas/linhas, ou percentagens do ecrã.
+//
+// Gramática de uma linha:
+//   tipo identificador propriedade=valor ...
+
+ecra iris_tui largura=80 altura=24
+
+// ---------------------------------------------------------------------------
+// Paleta (nomes usados por tema= e cor=)
+// ---------------------------------------------------------------------------
+tema vazio cor=#050b12
+tema casco cor=#08131d
+tema painel cor=#0a1926
+tema painel2 cor=#0c1f2e
+tema linha cor=#173648
+tema linha_quente cor=#23566d
+tema tinta cor=#d8f3fb
+tema esbatido cor=#6f95a5
+tema apagado cor=#45687a
+tema ciano cor=#59e5ff
+tema ciano_suave cor=#1f8fa8
+tema magenta cor=#ff5d9e
+tema ambar cor=#f5c66b
+tema ok cor=#74f7b8
+tema erro cor=#ff6b7d
+tema branco cor=#ffffff
+tema codigo cor=#ccecf7
+tema saida cor=#a9d3df
+
+// ---------------------------------------------------------------------------
+// Vistas (separadores lógicos; camada e aba referem estes ids)
+// ---------------------------------------------------------------------------
+vista sonda rotulo="sessao.conhecimento"
+vista manual rotulo="manual.iris"
+
+// ---------------------------------------------------------------------------
+// Janela e cromo
+// ---------------------------------------------------------------------------
+janela sonda x=0 y=0 w=100% h=100% tema=vazio
+titulo marca x=1 y=0 w=8 texto="IRIS" estilo=titulo cor=ciano
+texto marca_sub x=9 y=0 w=24 texto="SONDA / MOTOR LÓGICO" estilo=micro cor=ciano_suave
+aba aba_sonda x=44% y=0 w=30% texto="sessao.conhecimento" vista=sonda
+aba aba_manual x=74% y=0 w=26% texto="manual.iris" vista=manual
+regua regua_topo x=0 y=1 w=100%
+endereco end x=1 y=2 w=55% base="iris://sonda" caminho="/{sessao}"
+estado conexao x=56% y=2 w=44% texto="estado: {estado}"
+
+// ---------------------------------------------------------------------------
+// Painel da base de conhecimento
+// ---------------------------------------------------------------------------
+painel painel_codigo x=0 y=3 w=60% h=54% titulo="base de conhecimento" etiqueta="UNIFICAÇÃO"
+editor editor x=2 y=4 w=56% h=46%
+
+// ---------------------------------------------------------------------------
+// Painel lateral da sonda
+// ---------------------------------------------------------------------------
+painel painel_sonda x=60% y=3 w=40% h=54% titulo="leitura" etiqueta="{exemplo}"
+texto sec_exemplos_t x=62% y=4 w=36% texto="CONJUNTOS DE CONHECIMENTO" estilo=micro cor=esbatido
+exemplos lista_exemplos x=62% y=5 w=36% h=5
+texto sec_solucoes_t x=62% y=10 w=36% texto="SOLUÇÕES · {sol_etiqueta}" estilo=micro cor=esbatido
+cartoes cartoes x=62% y=11 w=36% h=1
+texto sec_gramatica_t x=62% y=12 w=36% texto="GRAMÁTICA RÁPIDA" estilo=micro cor=esbatido
+linhas gramatica x=62% y=13 w=36% h=2
+
+// ---------------------------------------------------------------------------
+// Saída da sonda
+// ---------------------------------------------------------------------------
+painel consola x=0 y=67% w=100% h=25% titulo="saída da sonda" etiqueta="{consola_etiqueta}"
+saida saida x=2 y=70% w=96% h=17%
+
+// ---------------------------------------------------------------------------
+// Catálogo de exemplos (numero= é o argumento de "exemplo N")
+// ---------------------------------------------------------------------------
+exemplo familia numero=1 titulo="Árvore familiar" dica="regra recursiva"
+exemplo listas numero=2 titulo="Listas e retrocesso" dica="membro / anexar"
+exemplo efeitos numero=3 titulo="Efeitos colaterais" dica="escrever / nl"
+exemplo rainhas numero=4 titulo="N-Rainhas" dica="restrições"
+exemplo programa numero=5 titulo="Programa imperativo" dica="funções / ciclos / ficheiros"
+
+// ---------------------------------------------------------------------------
+// Tabela de gramática rápida
+// ---------------------------------------------------------------------------
+linha gramatica codigo="funcao f(n) ... fim." rotulo="função"
+linha gramatica codigo="enquanto ... fim." rotulo="ciclo"
+
+// ---------------------------------------------------------------------------
+// Sobreposição do manual (camada manual), desenhada depois da sonda
+// ---------------------------------------------------------------------------
+camada painel_manual vista=manual
+painel painel_manual x=0 y=3 w=100% h=79% titulo="IRIS / MANUAL DA LINGUAGEM" etiqueta="ajuda para voltar"
+camada docs_manual vista=manual
+documentos docs_manual x=2% y=4 w=96% h=70%
+
+// ---------------------------------------------------------------------------
+// Acções do browser de terminal
+// ---------------------------------------------------------------------------
+comando executar texto="executar" descricao="corre a base de conhecimento e mostra a saída."
+comando exemplo texto="exemplo N" descricao="carrega o conjunto N (1 a 5) no editor."
+comando limpar texto="limpar" descricao="esvazia a saída e as soluções."
+comando ajuda texto="ajuda" descricao="mostra este manual; repita para voltar à sonda."
+comando editar texto="editar" descricao="escreve código linha a linha e termina com :fim."
+comando sair texto="sair" descricao="fecha o browser de terminal e restaura as cores."
+
+// ---------------------------------------------------------------------------
+// Manual: secções, texto e tabela de comandos
+// ---------------------------------------------------------------------------
+documento docs_manual tipo=secao texto="COMANDOS DO TERMINAL"
+documento docs_manual tipo=comandos texto=""
+documento docs_manual tipo=secao texto="LINGUAGEM"
+documento docs_manual tipo=linha texto="facto / regra / consultar: lógica por unificação e retrocesso."
+documento docs_manual tipo=secao texto="PROGRAMAÇÃO"
+documento docs_manual tipo=linha texto="início ... fim.: bloco principal; seja x = 0.; x = x + 1. muda variáveis."
+documento docs_manual tipo=linha texto="funcao f(n) ... retornar ... fim.; se / enquanto ... fim."
+documento docs_manual tipo=linha texto="escrever / nl; ler_ficheiro, gravar_ficheiro, dividir."
+documento docs_manual tipo=linha texto="Interface descrita em Tela (浏览器/界面/terminal.tela); renderizada em C por 浏览器/源码/tela.c e 浏览器/源码/ui.c."
+
+// ---------------------------------------------------------------------------
+// Linha de comando e rodapé
+// ---------------------------------------------------------------------------
+entrada comando x=0 y=92% w=100% prompt="iris> "
+texto rodape x=0 y=96% w=69% texto="{comandos}" estilo=micro cor=apagado
+texto_dir tamanho x=70% y=96% w=30% texto="{tamanho} · {cursor}" estilo=micro cor=apagado

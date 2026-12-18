@@ -1,0 +1,23 @@
+% N-Rainhas: permutações, restrições aritméticas e retrocesso
+regra intervalo(Lo, Hi, nada) quando Lo > Hi.
+regra intervalo(Lo, Hi, [Lo|Resto]) quando Lo =< Hi, Seguinte é Lo + 1, intervalo(Seguinte, Hi, Resto).
+
+facto escolher(X, [X|Resto], Resto).
+regra escolher(X, [H|Resto], [H|Fora]) quando escolher(X, Resto, Fora).
+
+facto permutar(nada, nada).
+regra permutar(L, [X|P]) quando escolher(X, L, R), permutar(R, P).
+
+facto seguro(nada).
+regra seguro([Q|Qs]) quando sem_ataque(Q, Qs, 1), seguro(Qs).
+
+facto sem_ataque(_, nada, _).
+regra sem_ataque(Q, [Q2|Qs], D) quando
+    Q =\= Q2 + D,
+    Q =\= Q2 - D,
+    D2 é D + 1,
+    sem_ataque(Q, Qs, D2).
+
+regra rainhas(N, Qs) quando intervalo(1, N, Ns), permutar(Ns, Qs), seguro(Qs).
+
+consultar rainhas(6, Qs).

@@ -1,0 +1,8 @@
+% Listas, unificação e retrocesso
+facto cor(vermelho).
+facto cor(verde).
+facto cor(azul).
+
+consultar membro(C, [vermelho, verde, azul]).
+consultar anexar([1, 2], [3, 4], Tudo).
+consultar comprimento([a, b, c], N).

@@ -1,0 +1,7 @@
+% Efeitos colaterais e consultas determinísticas
+facto pai(ada, bob).
+facto pai(ada, cy).
+
+consultar pai(X, Y), escrever(X), escrever(" -> "), escrever(Y), nl.
+consultar 3 < 4.
+consultar 3 > 4.

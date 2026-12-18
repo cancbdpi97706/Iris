@@ -1,0 +1,10 @@
+% Iris — exemplo: base de conhecimento familiar
+facto pai(ada, bob).
+facto pai(ada, cy).
+facto pai(bob, dave).
+facto pai(cy, eve).
+
+regra ancestral(X, Y) quando pai(X, Y).
+regra ancestral(X, Y) quando pai(X, Z), ancestral(Z, Y).
+
+consultar ancestral(ada, Quem).

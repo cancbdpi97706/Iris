@@ -1,0 +1,37 @@
+% Iris — programa imperativo: funções, ciclos, decisões e ficheiros
+
+funcao fatorial(n)
+    se n =< 1 então
+        retornar 1.
+    fim.
+    retornar n * fatorial(n - 1).
+fim.
+
+funcao somar_ate(n)
+    seja total = 0.
+    seja i = 1.
+    enquanto i =< n fazer
+        total = total + i.
+        i = i + 1.
+    fim.
+    retornar total.
+fim.
+
+funcao contar_linhas(texto)
+    retornar comprimento(dividir(aparar(texto), "\n")).
+fim.
+
+início
+    escrever("Iris — programa de exemplo"). nl.
+    escrever("fatorial(6) = "). escrever(fatorial(6)). nl.
+    escrever("soma 1..10 = "). escrever(somar_ate(10)). nl.
+    seja texto = ler_ficheiro("示例/dados.txt").
+    escrever("ficheiro: 示例/dados.txt ("). escrever(comprimento(texto)). escrever(" caracteres)"). nl.
+    escrever("linhas = "). escrever(contar_linhas(texto)). nl.
+    se comprimento(texto) > 0 então
+        escrever("conteúdo:"). nl.
+        escrever(texto). nl.
+    senão
+        escrever("ficheiro vazio"). nl.
+    fim.
+fim.
